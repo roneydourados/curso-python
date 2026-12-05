@@ -2,17 +2,17 @@ from sqlalchemy import insert, select, update, delete
 from src.models.entities.user import User
 from src.models.settings.database_connection_handler import DBConnectionHandler
 
+from .interfaces.user_repository import UserRepositoryInterface
 
-class UserRepository:
-    @staticmethod
-    async def insert_user(user_info: dict):
+
+class UserRepository(UserRepositoryInterface):
+    async def insert_user(self, user_info: dict):
         async with DBConnectionHandler() as db:
             new_user = insert(User).values(**user_info)
             await db.session.execute(new_user)
             await db.session.commit()
 
-    @staticmethod
-    async def get_user_by_name(user_name: str) -> list[dict]:
+    async def get_user_by_name(self, user_name: str) -> list[dict]:
         async with DBConnectionHandler() as db:
             query = (
                 select(User)
@@ -23,8 +23,7 @@ class UserRepository:
             user_list = [dict(row._mapping) for row in rows]
             return user_list
 
-    @staticmethod
-    async def get_user_by_id(user_id: int) -> dict | None:
+    async def get_user_by_id(self, user_id: int) -> dict | None:
         async with DBConnectionHandler() as db:
             query = (
                 select(User)
@@ -36,8 +35,7 @@ class UserRepository:
                 return dict(row._mapping)
             return None
 
-    @staticmethod
-    async def update_user(user_id: int, user_info: dict):
+    async def update_user(self, user_id: int, user_info: dict):
         async with DBConnectionHandler() as db:
             query = (
                 update(User)
@@ -47,8 +45,7 @@ class UserRepository:
             await db.session.execute(query)
             await db.session.commit()
 
-    @staticmethod
-    async def delete_user(user_id: int):
+    async def delete_user(self, user_id: int):
         async with DBConnectionHandler() as db:
             query = (
                 delete(User)
