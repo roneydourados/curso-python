@@ -1,5 +1,6 @@
 import pytest
 
+from src.errors.types.http_bad_request_error import HttpBadRequestError
 from .user_updater_controller import UserUpdaterController
 
 
@@ -36,7 +37,7 @@ async def test_update_user_without_age():
     }
     controller = UserUpdaterController(MockUserRepository())
 
-    with pytest.raises(ValueError) as excinfo:
+    with pytest.raises(HttpBadRequestError) as excinfo:
         await controller.update_user(1, user_data)
 
     assert str(excinfo.value) == "Age is required"
@@ -51,7 +52,7 @@ async def test_update_user_with_invalid_uf():
     }
     controller = UserUpdaterController(MockUserRepository())
 
-    with pytest.raises(ValueError) as excinfo:
+    with pytest.raises(HttpBadRequestError) as excinfo:
         await controller.update_user(1, user_data)
 
     assert str(excinfo.value) == "UF is invalid"
@@ -65,7 +66,7 @@ async def test_update_user_without_user_name():
     }
     controller = UserUpdaterController(MockUserRepository())
 
-    with pytest.raises(ValueError) as excinfo:
+    with pytest.raises(HttpBadRequestError) as excinfo:
         await controller.update_user(1, user_data)
 
     assert str(excinfo.value) == "User name is required"
