@@ -1,7 +1,8 @@
 from src.models.repositories.interfaces.user_repository import UserRepositoryInterface
+from src.controllers.interfaces.user_deleter_interface import UserDeleterInterface
 
 
-class UserDeleterController:
+class UserDeleterController(UserDeleterInterface):
     def __init__(self, user_repository: UserRepositoryInterface):
         self.__user_repository = user_repository
 

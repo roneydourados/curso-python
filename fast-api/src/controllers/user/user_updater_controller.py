@@ -1,7 +1,8 @@
 from src.models.repositories.interfaces.user_repository import UserRepositoryInterface
+from src.controllers.interfaces.user_updater_interface import UserUpdaterInterface
 
 
-class UserUpdaterController:
+class UserUpdaterController(UserUpdaterInterface):
     def __init__(self, user_repository: UserRepositoryInterface):
         self.__user_repository = user_repository
 

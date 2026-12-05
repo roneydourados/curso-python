@@ -1,7 +1,8 @@
 from src.models.repositories.interfaces.user_repository import UserRepositoryInterface
+from src.controllers.interfaces.user_finder_by_name_interface import UserFinderByNameInterface
 
 
-class UserFinderByNameController:
+class UserFinderByNameController(UserFinderByNameInterface):
     def __init__(self, user_repository: UserRepositoryInterface):
         self.__user_repository = user_repository
 
