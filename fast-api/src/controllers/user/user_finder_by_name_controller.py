@@ -17,5 +17,13 @@ class UserFinderByNameController(UserFinderByNameInterface):
         return {
             "type": "USER",
             "count": len(users),
-            "attributes": users,
+            "attributes": [
+                {
+                    "id": user["id"],
+                    "user_name": user["user_name"],
+                    "age": user["age"],
+                    "uf": user["uf"],
+                }
+                for user in users
+            ],
         }

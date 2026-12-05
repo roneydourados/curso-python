@@ -20,5 +20,10 @@ class UserFinderController(UserFinderInterface):
         return {
             "type": "USER",
             "count": 1,
-            "attributes": user,
+            "attributes": {
+                "id": user["id"],
+                "user_name": user["user_name"],
+                "age": user["age"],
+                "uf": user["uf"],
+            },
         }

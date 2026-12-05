@@ -16,7 +16,7 @@ class UserRepository(UserRepositoryInterface):
         async with DBConnectionHandler() as db:
             query = (
                 select(User)
-                  .where(User.c.user_name.like(f"%{user_name}%"))
+                  .where(User.c.user_name.ilike(f"%{user_name}%"))
             )
             result = await db.session.execute(query)
             rows = result.fetchall()
