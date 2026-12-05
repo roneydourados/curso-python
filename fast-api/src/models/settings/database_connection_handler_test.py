@@ -1,12 +1,12 @@
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .database_connection_handler import DatabaseConnectionHandler
+from .database_connection_handler import DBConnectionHandler
 
 
 @pytest.mark.asyncio
 async def test_create_database_session():
-    db_connection_handler = DatabaseConnectionHandler()
+    db_connection_handler = DBConnectionHandler()
 
     assert db_connection_handler.session is None
 

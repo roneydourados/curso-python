@@ -19,7 +19,7 @@ engine = create_async_engine(
 async_session = async_sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)
 
 
-class DatabaseConnectionHandler:
+class DBConnectionHandler:
     def __init__(self):
         self.session: Optional[AsyncSession] = None
 
