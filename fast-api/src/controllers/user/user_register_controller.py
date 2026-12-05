@@ -8,12 +8,9 @@ class UserRegisterController(UserRegisterInterface):
         self.__user_repository = user_repository
 
     async def register_user(self, user_data: dict) -> dict:
-        try:
-            self.__validate(user_data)
-            await self.__register_user(user_data)
-            return self.__format_response(user_data)
-        except Exception as e:
-            raise HttpBadRequestError(str(e))
+        self.__validate(user_data)
+        await self.__register_user(user_data)
+        return self.__format_response(user_data)
 
     def __validate(self, user_data: dict) -> None:
         age = user_data.get("age")
