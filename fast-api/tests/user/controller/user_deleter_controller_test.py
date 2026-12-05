@@ -1,6 +1,6 @@
 import pytest
 
-from .user_deleter_controller import UserDeleterController
+from src.controllers.user.user_deleter_controller import UserDeleterController
 
 
 class MockUserRepository:

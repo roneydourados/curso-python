@@ -1,7 +1,7 @@
 import pytest
 
 from src.views.http_types.http_request import HttpRequest
-from .user_register_view import UserRegisterView
+from src.views.user.user_register_view import UserRegisterView
 
 
 class MockUserRegisterController:

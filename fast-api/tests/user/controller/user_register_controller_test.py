@@ -1,7 +1,7 @@
 import pytest
 
 from src.errors.types.http_bad_request_error import HttpBadRequestError
-from .user_register_controller import UserRegisterController
+from src.controllers.user.user_register_controller import UserRegisterController
 
 
 class MockUserRepository:

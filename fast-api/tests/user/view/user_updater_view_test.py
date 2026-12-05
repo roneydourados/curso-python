@@ -1,7 +1,7 @@
 import pytest
 
 from src.views.http_types.http_request import HttpRequest
-from .user_updater_view import UserUpdaterView
+from src.views.user.user_updater_view import UserUpdaterView
 
 
 class MockUserUpdaterController:

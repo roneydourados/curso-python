@@ -1,7 +1,7 @@
 import pytest
 
 from src.views.http_types.http_request import HttpRequest
-from .user_finder_by_name_view import UserFinderByNameView
+from src.views.user.user_finder_by_name_view import UserFinderByNameView
 
 
 class MockUserFinderByNameController:

@@ -2,7 +2,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from .user_repository import UserRepository
+from src.models.repositories.user_repository import UserRepository
 
 
 class MockDBConnectionHandler:

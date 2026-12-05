@@ -1,6 +1,6 @@
 import pytest
 
-from .user_finder_by_name_controller import UserFinderByNameController
+from src.controllers.user.user_finder_by_name_controller import UserFinderByNameController
 
 
 class MockUserRepository:
