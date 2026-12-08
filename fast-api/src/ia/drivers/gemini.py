@@ -8,7 +8,6 @@ from src.ia.drivers.interfaces.gemini_interface import GeminiInterface
 
 load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 
-
 class Gemini(GeminiInterface):
     def __init__(self, model: str = "gemini-3.5-flash-lite"):
         self.api_key = getenv("GEMINI_API_KEY")
